@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import productsData from "../components/products.json"; 
-import { ShoppingBag, ShoppingCart, Zap, Search, Heart, LogOut } from "lucide-react";
+import productsData from "../components/products.json";
+import {
+  ShoppingBag,
+  ShoppingCart,
+  Zap,
+  Search,
+  Heart,
+} from "lucide-react";
 import "./Home.css";
 
 function Home() {
@@ -10,11 +16,39 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
-  
-  // CHANGED: Store actual items in cart instead of just a count
-  const [cartItems, setCartItems] = useState([]);
+  const [sortOrder, setSortOrder] = useState("default");
 
-  const categories = ["All", "Laptops", "Smartphones", "Audio", "Wearables", "Fashion", "Home"];
+  // Load saved cart items from localStorage
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem("cartItems");
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Load saved wishlist items from localStorage
+  const [wishlist, setWishlist] = useState(() => {
+    try {
+      const savedWishlist = localStorage.getItem("wishlist");
+      return savedWishlist ? JSON.parse(savedWishlist) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const categories = [
+    "All",
+    "Laptops",
+    "Smartphones",
+    "Audio",
+    "Wearables",
+    "Fashion",
+    "Home",
+    "Wishlist",
+  ];
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -24,53 +58,96 @@ function Home() {
   }, []);
 
   useEffect(() => {
-    let result = products;
-    if (activeCategory !== "All") {
+    let result = [...products];
+
+    if (activeCategory === "Wishlist") {
+      result = result.filter((p) => wishlist.includes(p.name));
+    } else if (activeCategory !== "All") {
       result = result.filter((p) => p.category === activeCategory);
     }
+
     if (searchTerm) {
       result = result.filter((p) =>
         p.name.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
-    setFilteredProducts(result);
-  }, [activeCategory, searchTerm, products]);
 
-  // Function to handle Add to Cart
+    if (sortOrder === "low-to-high") {
+      result.sort((a, b) => a.price - b.price);
+    } else if (sortOrder === "high-to-low") {
+      result.sort((a, b) => b.price - a.price);
+    }
+
+    setFilteredProducts(result);
+  }, [activeCategory, searchTerm, sortOrder, products, wishlist]);
+
+  // Save cart whenever its contents change
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }, [cartItems]);
+
+  // Save wishlist whenever its contents change
+  useEffect(() => {
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  }, [wishlist]);
+
   const addToCart = (product) => {
-    setCartItems([...cartItems, product]);
+    setCartItems((previousItems) => [...previousItems, product]);
     alert(`${product.name} added to cart!`);
   };
 
-  // Function for Buy Now (Single Item)
-  const handleBuyNow = (product) => {
-    navigate("/payment", { state: { product, items: [product] } });
+  const toggleWishlist = (productName) => {
+    setWishlist((prev) =>
+      prev.includes(productName)
+        ? prev.filter((name) => name !== productName)
+        : [...prev, productName]
+    );
   };
 
-  // NEW: Function for Cart Button (All Items)
   const handleCartClick = () => {
     if (cartItems.length === 0) {
       alert("Your cart is empty!");
       return;
     }
-    // Pass the first item for the preview and the whole list for the total
-    navigate("/payment", { state: { product: cartItems[0], items: cartItems } });
+
+    navigate("/payment", {
+      state: {
+        product: cartItems[0],
+        items: cartItems,
+      },
+    });
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    window.location.href = "/login";
-  };
-
-  if (loading) return (
-    <div className="loader-screen">
-      <div className="spinner"></div>
-      <p>URBAN SHOP</p>
-    </div>
-  );
+  if (loading) {
+    return (
+      <div className="loader-screen">
+        <div className="spinner"></div>
+      </div>
+    );
+  }
 
   return (
     <div className="home-wrapper">
+      <style>{`
+        .nav-actions {
+          display: flex;
+          align-items: center;
+          gap: 25px;
+        }
+
+        .cart-btn {
+          position: relative;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          transition: transform 0.2s;
+        }
+
+        .cart-btn:hover {
+          transform: scale(1.1);
+        }
+      `}</style>
+
       <div className="blob blob-1"></div>
       <div className="blob blob-2"></div>
 
@@ -83,8 +160,8 @@ function Home() {
         <div className="nav-search">
           <div className="search-box">
             <Search size={18} />
-            <input 
-              placeholder="Search premium products..." 
+            <input
+              placeholder="Search items..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -92,15 +169,22 @@ function Home() {
         </div>
 
         <div className="nav-actions">
-          {/* UPDATED: Cart button now triggers handleCartClick */}
-          <div className="cart-btn" onClick={handleCartClick} style={{cursor: 'pointer'}}>
-            <ShoppingCart className="action-icon" />
-            {cartItems.length > 0 && <span className="cart-badge">{cartItems.length}</span>}
+          <div
+            className="cart-btn"
+            onClick={handleCartClick}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                handleCartClick();
+              }
+            }}
+          >
+            <ShoppingCart className="action-icon" size={24} />
+            {cartItems.length > 0 && (
+              <span className="cart-badge">{cartItems.length}</span>
+            )}
           </div>
-          <button className="logout-pill" onClick={handleLogout}>
-            <LogOut size={16} />
-            <span>Logout</span>
-          </button>
         </div>
       </nav>
 
@@ -109,7 +193,9 @@ function Home() {
           {categories.map((cat) => (
             <button
               key={cat}
-              className={`cat-pill ${activeCategory === cat ? "active" : ""}`}
+              className={`cat-pill ${
+                activeCategory === cat ? "active" : ""
+              }`}
               onClick={() => setActiveCategory(cat)}
             >
               {cat}
@@ -117,33 +203,107 @@ function Home() {
           ))}
         </div>
 
-        <header className="page-header">
-          <h1>{activeCategory} Collection</h1>
-          <p>Showing {filteredProducts.length} items</p>
+       <header className="page-header">
+          <div>
+            <h1>{activeCategory} Collection</h1>
+            <p>Showing {filteredProducts.length} premium items</p>
+          </div>
+
+          <select
+            className="sort-select"
+            value={sortOrder}
+            onChange={(e) => setSortOrder(e.target.value)}
+            aria-label="Sort products"
+          >
+            <option value="default">Sort: Featured</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+          </select>
         </header>
+
+        {filteredProducts.length === 0 ? (
+          <div className="empty-state">
+            <h3>
+              {activeCategory === "Wishlist"
+                ? "Your wishlist is empty"
+                : "No products found"}
+            </h3>
+            <p>
+              {activeCategory === "Wishlist"
+                ? "Tap the heart icon on any product to save it here."
+                : "Try adjusting your search or category filter."}
+            </p>
+            <button
+              className="reset-btn"
+              onClick={() => {
+                setActiveCategory("All");
+                setSearchTerm("");
+                setSortOrder("default");
+              }}
+            >
+              Show All Products
+            </button>
+          </div>
+        ) : (
+          <div className="product-grid">
+            {/* your existing filteredProducts.map(...) */}
+          </div>
+        )}
 
         <div className="product-grid">
           {filteredProducts.map((product, index) => (
-            <div key={product._id || index} className="product-card">
+            <div
+              key={product._id || index}
+              className="product-card"
+            >
               <div className="image-wrapper">
                 <img src={product.image} alt={product.name} />
-                <button className="wish-btn"><Heart size={18} /></button>
+                <button
+                  className={`wish-btn ${
+                    wishlist.includes(product.name) ? "active" : ""
+                  }`}
+                  onClick={() => toggleWishlist(product.name)}
+                  aria-label={`Save ${product.name} to wishlist`}
+                >
+                  <Heart
+                    size={18}
+                    fill={wishlist.includes(product.name) ? "#ef4444" : "none"}
+                    color={
+                      wishlist.includes(product.name)
+                        ? "#ef4444"
+                        : "currentColor"
+                    }
+                  />
+                </button>
               </div>
 
               <div className="product-info">
                 <span className="cat-tag">{product.category}</span>
                 <h3>{product.name}</h3>
                 <p className="desc-text">{product.description}</p>
-                
+
                 <div className="card-footer">
-                  <div className="price-tag">₹{product.price.toLocaleString()}</div>
+                  <div className="price-tag">
+                    ₹{product.price.toLocaleString("en-IN")}
+                  </div>
+
                   <div className="button-row">
-                    {/* UPDATED: Add to cart now passes the product object */}
-                    <button className="add-btn" onClick={() => addToCart(product)}>
+                    <button
+                      className="add-btn"
+                      onClick={() => addToCart(product)}
+                    >
                       + Cart
                     </button>
-                    <button className="buy-btn" onClick={() => handleBuyNow(product)}>
-                      <Zap size={14} fill="currentColor"/> 
+
+                    <button
+                      className="buy-btn"
+                      onClick={() =>
+                        navigate("/payment", {
+                          state: { product },
+                        })
+                      }
+                    >
+                      <Zap size={14} fill="currentColor" />
                       Buy Now
                     </button>
                   </div>

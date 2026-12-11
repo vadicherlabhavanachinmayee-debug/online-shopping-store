@@ -1,29 +1,22 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
-  const navigate = useNavigate();
-  const token = localStorage.getItem("token");
+  const location = useLocation();
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
+  if (location.pathname === "/home") {
+    return null;
+  }
 
   return (
     <nav className="navbar">
       <div className="nav-left">
-        <h2>🛒 Online Shop</h2>
+        <h2>🛒 Urban Shop</h2>
       </div>
 
       <div className="nav-right">
         <Link to="/home">Home</Link>
-
-        {!token && <Link to="/login">Login</Link>}
-        {!token && <Link to="/register">Register</Link>}
-
-        {token && <Link to="/payment">Payment</Link>}
-        {token && <button onClick={handleLogout}>Logout</button>}
+        <Link to="/payment">Payment</Link>
       </div>
     </nav>
   );

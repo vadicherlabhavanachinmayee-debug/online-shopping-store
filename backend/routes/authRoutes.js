@@ -11,8 +11,7 @@ router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    console.log(req.body); // 🔍 DEBUG LINE
-
+    
     if (!name || !email || !password) {
       return res.status(400).json({
         message: "All fields are required"
@@ -34,16 +33,19 @@ router.post("/register", async (req, res) => {
       password: hashedPassword
     });
 
-    res.status(201).json({
-      message: "User registered successfully"
-    });
+    return res.status(201).json({
+  message: "User registered successfully"
+});
 
-  }catch (error) {
-  setMessage({
-    text: error.response?.data?.message || "Server error",
-    type: "error"
-  });
-}
+  
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    return res.status(500).json({
+      message: "Server error during registration"
+    });
+  }
+
 
 });
 

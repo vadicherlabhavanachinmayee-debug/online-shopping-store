@@ -4,7 +4,7 @@
   {"name": "ASUS ROG Zephyrus", "price": 145000, "category": "Laptops", "description": "Ultra-slim gaming laptop with RTX 4070.", "image": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500", "stock": 5},
   {"name": "HP Spectre x360", "price": 115000, "category": "Laptops", "description": "2-in-1 touchscreen with elegant design.", "image": "https://images.unsplash.com/photo-1619532550465-ad4dc9bd680a?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", "stock": 12},
   {"name": "Lenovo Legion 5", "price": 95000, "category": "Laptops", "description": "High refresh rate screen for competitive gaming.", "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500", "stock": 15},
-  {"name": "iPhone 15 Pro", "price": 134900, "category": "Smartphones", "description": "A17 Pro chip, Titanium design.", "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500", "stock": 20},
+  {"name": "iPhone 15 Pro", "price": 134900, "category": "Smartphones", "description": "A17 Pro chip, Titanium design.", "image": "https://images.unsplash.com/photo-1702184117235-56002cb13663?w=500", "stock": 20},
   {"name": "Samsung Galaxy S24 Ultra", "price": 129999, "category": "Smartphones", "description": "AI-powered camera and S-Pen support.", "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500", "stock": 18},
   {"name": "Google Pixel 8 Pro", "price": 106999, "category": "Smartphones", "description": "The best Android camera experience.", "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500", "stock": 10},
   {"name": "OnePlus 12", "price": 64999, "category": "Smartphones", "description": "Smooth performance and ultra-fast charging.", "image": "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500", "stock": 25},
@@ -26,7 +26,12 @@
   {"name": "Cotton Crew Neck T-Shirt", "price": 999, "category": "Fashion", "description": "Soft 100% organic cotton for everyday wear.", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500", "stock": 100},
   {"name": "Dyson V15 Detect", "price": 65900, "category": "Home", "description": "Powerful cordless vacuum with laser technology.", "image": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=500", "stock": 7},
   {"name": "Nespresso Vertuo", "price": 18500, "category": "Home", "description": "One-touch coffee and espresso machine.", "image": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500", "stock": 14},
-  {"name": "Philips Air Purifier", "price": 22000, "category": "Home", "description": "HEPA filter removes 99.97% of allergens.", "image": "https://mahajanelectronics.com/cdn/shop/files/vrs_579121c091d54a668dbbad2a859e3548047ecd23.webp?v=1756820551&width=1920", "stock": 11},
+  {"name": "Philips Air Purifier", "price": 22000, "category": "Home", "description": "HEPA filter removes 99.97% of allergens.", "image": "https://images.unsplash.com/photo-1632928274371-878938e4d825?w=500", "stock": 11},
   {"name": "Instant Pot Duo", "price": 10999, "category": "Home", "description": "7-in-1 electric pressure cooker and steamer.", "image": "https://m.media-amazon.com/images/I/61XhyXvThKL.jpg", "stock": 22},
   {"name": "Kindle Paperwhite", "price": 13999, "category": "Home", "description": "6.8-inch display with adjustable warm light.", "image": "https://microless.com/cdn/products/1459a40ddc8d84f186d0193a0d159c29-hi.jpg", "stock": 19}
 ]
+
+
+
+
+

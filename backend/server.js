@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 
 dotenv.config();
+console.log("Starting backend...");
 
 const app = express();
 

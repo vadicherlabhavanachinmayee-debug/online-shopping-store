@@ -32,7 +32,10 @@ function Register() {
       }, 1500);
 
     } catch (error) {
-      setMessage({ text: "User already exists or error occurred", type: "error" });
+     setMessage({
+  text: error.response?.data?.message || error.message || "Registration failed",
+  type: "error"
+});
     } finally {
       setIsLoading(false);
     }
